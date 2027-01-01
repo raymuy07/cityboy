@@ -9,14 +9,11 @@ RUN apt-get update && \
 COPY requirements-docker.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY inference.py .
-COPY model_weights.pth .
-COPY model_weights_v3.pth .
-COPY .env .
+COPY alerts.py bot.py inference.py notify.py ./
+COPY model_weights.pth model_weights_v3.pth ./
 
-# Telethon session files — copy them from the NUC before building:
-#   scp guy@100.85.199.23:~/cityboy/cityboy_listener.session .
-#   scp guy@100.85.199.23:~/cityboy/cityboy_bot.session .
-COPY cityboy_listener.session cityboy_bot.session ./
+# These hold credentials: never push the built image to a public registry.
+COPY .env cityboy_listener.session cityboy_bot.session ./
 
-CMD ["python", "inference.py", "--listen"]
+ENV PYTHONUNBUFFERED=1
+CMD ["python", "bot.py"]

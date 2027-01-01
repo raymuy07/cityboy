@@ -1,0 +1,16 @@
+# Runs City Boy on badman54: starts on boot, restarts after any crash or hang.
+# Install steps are in README.md.
+[Unit]
+Description=City Boy alert bot
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/cityboy
+ExecStart=%h/cityboy/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+# Covers crashes too early or too hard for the bot to report by itself.
+ExecStopPost=/bin/sh -c '[ "$SERVICE_RESULT" = success ] || %h/cityboy/venv/bin/python notify.py --not-twice "City Boy stopped ($SERVICE_RESULT). Restarting."'
+
+[Install]
+WantedBy=default.target
