@@ -27,6 +27,7 @@ Alerts that don't list the center (`דן`) are saved but not posted.
 | `alerts.py` | Reads the channel's wording and regions, and holds the decision rules |
 | `inference.py` | The image model |
 | `notify.py` | Private messages to Guy |
+| `login.py` | Logs the listening account in again |
 | `cityboy.service` | Starts the bot on boot and after crashes (Linux) |
 | `test_cityboy.py` | Tests with fake Telegram clients |
 | `replay/` | Runs the March-June 2026 alerts through the real code |
@@ -102,10 +103,5 @@ A dead machine or lost internet can't send a message. To hear about those, creat
 If the log says the user session is logged out, stop the bot and run this in its folder. Telegram sends a code to the account's app.
 
 ```bash
-venv/bin/python -c "
-import os
-from dotenv import load_dotenv
-from telethon.sync import TelegramClient
-load_dotenv('.env')
-TelegramClient('cityboy_listener', int(os.environ['TELEGRAM_API_ID']), os.environ['TELEGRAM_API_HASH']).start()"
+venv/bin/python login.py
 ```

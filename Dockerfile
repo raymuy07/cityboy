@@ -9,7 +9,7 @@ RUN apt-get update && \
 COPY requirements-docker.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY alerts.py bot.py inference.py notify.py ./
+COPY alerts.py bot.py inference.py login.py notify.py ./
 COPY model_weights.pth model_weights_v3.pth ./
 
 # These hold credentials: never push the built image to a public registry.

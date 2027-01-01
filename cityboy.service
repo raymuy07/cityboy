@@ -9,6 +9,9 @@ WorkingDirectory=%h/cityboy
 ExecStart=%h/cityboy/venv/bin/python bot.py
 Restart=always
 RestartSec=10
+# Slow down to once a minute if it keeps failing.
+RestartSteps=5
+RestartMaxDelaySec=60
 # Covers crashes too early or too hard for the bot to report by itself.
 ExecStopPost=/bin/sh -c '[ "$SERVICE_RESULT" = success ] || %h/cityboy/venv/bin/python notify.py --not-twice "City Boy stopped ($SERVICE_RESULT). Restarting."'
 
