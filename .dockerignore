@@ -6,3 +6,7 @@ evaluate.py
 scraper.py
 broadcast.py
 .git/
+data/
+logs/
+replay/
+test_cityboy.py
